@@ -39,6 +39,11 @@ def main():
             sprite.draw(screen)
         updatable.update(dt)
         for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_split")
+                    asteroid.split()
+                    shot.kill()
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
